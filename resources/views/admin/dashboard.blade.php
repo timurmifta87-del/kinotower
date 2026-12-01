@@ -20,10 +20,10 @@
             <div class="small-box bg-success">
                 <div class="inner">
                     <h3>{{ $stats['categories'] }}</h3>
-                    <p>Категории</p>
+                    <p>Жанры</p>
                 </div>
                 <div class="icon"><i class="fas fa-folder-open"></i></div>
-                <a href="#" class="small-box-footer">Подробнее <i class="fas fa-arrow-circle-right"></i></a>
+                <a href="{{ route('admin.categories.index') }}" class="small-box-footer">Подробнее <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
 
