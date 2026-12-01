@@ -86,7 +86,7 @@
                             @endif
                         </td>
                         <td>
-                            @php($color = $rating->ball >= 7 ? 'success' : ($rating->ball >= 5 ? 'warning' : 'danger'))
+                            @php($color = $rating->ball >= 4 ? 'success' : ($rating->ball >= 3 ? 'warning' : 'danger'))
                             <span class="badge badge-{{ $color }}" style="font-size: 1rem">{{ $rating->ball }}</span>
                         </td>
                         <td>{{ $rating->created_at?->format('d.m.Y H:i') }}</td>

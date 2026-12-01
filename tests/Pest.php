@@ -1,14 +1,15 @@
 <?php
 
+use App\Models\Gender;
+use App\Models\User;
+use Illuminate\Testing\TestResponse;
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
 |--------------------------------------------------------------------------
-|
-| The closure you provide to your test functions is always bound to a specific PHPUnit test
-| case class. By default, that class is "PHPUnit\Framework\TestCase". Of course, you may
-| need to change it using the "pest()" function to bind a different classes or traits.
-|
+| Feature-тесты работают на отдельной БД SQLite в памяти (см. phpunit.xml),
+| RefreshDatabase пересоздаёт её перед каждым тестом — рабочая MySQL не затрагивается.
 */
 
 pest()->extend(Tests\TestCase::class)
@@ -17,31 +18,38 @@ pest()->extend(Tests\TestCase::class)
 
 /*
 |--------------------------------------------------------------------------
-| Expectations
+| Помощники для тестов API
 |--------------------------------------------------------------------------
-|
-| When you're writing tests, you often need to check that values meet certain conditions. The
-| "expect()" function gives you access to a set of "expectations" methods that you can use
-| to assert different things. Of course, you may extend the Expectation API at any time.
-|
 */
 
-expect()->extend('toBeOne', function () {
-    return $this->toBe(1);
-});
+/** Формат даты из спецификации: 2032-01-31T21:59:35.000Z */
+const ISO_DATE_REGEX = '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/';
 
-/*
-|--------------------------------------------------------------------------
-| Functions
-|--------------------------------------------------------------------------
-|
-| While Pest is very powerful out-of-the-box, you may have some testing code specific to your
-| project that you don't want to repeat in every file. Here you can also expose helpers as
-| global functions to help you to reduce the number of lines of code in your test files.
-|
-*/
-
-function something()
+/** Создаёт пользователя с известным паролем asdf1234. */
+function createUser(array $attributes = []): User
 {
-    // ..
+    $gender = Gender::first() ?? Gender::factory()->create(['name' => 'Мужской']);
+
+    return User::factory()->create(array_merge([
+        'gender_id' => $gender->id,
+        'password' => 'asdf1234',
+    ], $attributes));
+}
+
+/** Создаёт пользователя и возвращает [пользователь, заголовки с Bearer-токеном]. */
+function userWithToken(array $attributes = []): array
+{
+    $user = createUser($attributes);
+    $token = $user->createToken('test')->plainTextToken;
+
+    return [$user, ['Authorization' => 'Bearer ' . $token, 'Accept' => 'application/json']];
+}
+
+/** Проверка, что ответ — JSON с нужным кодом. */
+function assertJsonResponse(TestResponse $response, int $status): TestResponse
+{
+    $response->assertStatus($status);
+    expect($response->headers->get('Content-Type'))->toContain('application/json');
+
+    return $response;
 }

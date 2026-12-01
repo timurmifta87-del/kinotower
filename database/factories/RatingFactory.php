@@ -16,7 +16,7 @@ class RatingFactory extends Factory
         return [
             'film_id' => Film::query()->inRandomOrder()->value('id') ?? Film::factory(),
             'user_id' => User::query()->inRandomOrder()->value('id') ?? User::factory(),
-            'ball' => fake()->numberBetween(1, 10),
+            'ball' => fake()->numberBetween(1, 5),
             'created_at' => fake()->dateTimeBetween('-1 year'),
         ];
     }

@@ -41,3 +41,33 @@ php artisan serve
 | POST | /admin/login | admin.login.submit | гость |
 | GET | /admin | admin.home | auth:admin |
 | POST | /admin/logout | admin.logout | auth:admin |
+
+## REST API (`/api/v1`)
+
+Аутентификация — Laravel Sanctum, токен передаётся заголовком `Authorization: Bearer <token>`.
+Контроллеры: `app/Http/Controllers/Api`, маршруты: `routes/api.php`.
+
+| Метод | URL | Доступ |
+|---|---|---|
+| GET | /films?page&size&sortBy&sortDir&category&country&search | открытый |
+| GET | /films/{id} | открытый |
+| GET | /films/{film-id}/reviews | открытый |
+| GET | /categories, /countries, /genders | открытый |
+| POST | /auth/signup, /auth/signin | открытый |
+| POST | /auth/signout | токен |
+| GET | /users/{id} | токен |
+| PUT, DELETE | /users | токен |
+| GET, POST | /users/{user-id}/reviews | токен |
+| DELETE | /users/{user-id}/reviews/{id} | токен |
+| GET, POST | /users/{user-id}/ratings | токен |
+| DELETE | /users/{user-id}/ratings/{id} | токен |
+
+Ошибки валидации — `422` с полем `errors`; без токена — `401`; чужие данные (`{user-id}` не текущий пользователь) — `403`.
+
+### Тесты
+
+```bash
+php artisan test
+```
+
+Тесты (Pest) лежат в `tests/Feature/Api` и работают на SQLite в памяти (`phpunit.xml`), рабочая база MySQL не затрагивается.
