@@ -12,7 +12,7 @@
                     <p>Фильмы</p>
                 </div>
                 <div class="icon"><i class="fas fa-video"></i></div>
-                <a href="#" class="small-box-footer">Подробнее <i class="fas fa-arrow-circle-right"></i></a>
+                <a href="{{ route('admin.films.index') }}" class="small-box-footer">Подробнее <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
 
