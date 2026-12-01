@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\CategoryFilmController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FilmController;
+use App\Http\Controllers\Admin\RatingFilmController;
+use App\Http\Controllers\Admin\ReviewFilmController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Все маршруты подключаются RouteServiceProvider'ом
@@ -30,4 +33,18 @@ Route::middleware('auth:admin')->name('admin.')->group(function () {
     // Жанры фильма: /admin/films/{film}/categories
     Route::resource('films.categories', CategoryFilmController::class)
         ->only(['index', 'create', 'store', 'destroy']);
+
+    // Пользователи: список, удаление, восстановление удалённых
+    Route::resource('users', UserController::class)->only(['index', 'destroy']);
+    Route::patch('users/{user}/restore', [UserController::class, 'restore'])
+        ->name('users.restore')
+        ->withTrashed(); // разрешает найти мягко удалённого пользователя
+
+    // Отзывы: список (все или выбранного фильма), одобрение, удаление
+    Route::resource('reviews', ReviewFilmController::class)->only(['index', 'destroy']);
+    Route::patch('reviews/{review}/approved', [ReviewFilmController::class, 'approved'])
+        ->name('reviews.approved');
+
+    // Оценки: список (все или выбранного фильма), удаление
+    Route::resource('ratings', RatingFilmController::class)->only(['index', 'destroy']);
 });

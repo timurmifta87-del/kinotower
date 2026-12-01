@@ -27,6 +27,8 @@ class FilmController extends Controller
         ]);
 
         $films = Film::with(['country', 'categories'])
+            ->withCount('reviews')
+            ->withAvg('ratings', 'ball')
             ->when($filters['search'] ?? null,
                 fn ($q, $search) => $q->where('name', 'like', "%{$search}%"))
             ->when($filters['country_id'] ?? null,

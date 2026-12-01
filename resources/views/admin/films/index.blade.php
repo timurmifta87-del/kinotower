@@ -68,7 +68,7 @@
                     <th>Длит.</th>
                     <th>Возраст</th>
                     <th>Жанры</th>
-                    <th style="width: 290px" class="text-right">Действия</th>
+                    <th style="width: 330px" class="text-right">Действия</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -106,8 +106,14 @@
                             <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-secondary btn-sm">
                                 <i class="fas fa-tags"></i> Жанры
                             </a>
-                            <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-info btn-sm">
-                                <i class="fas fa-pencil-alt"></i> Изменить
+                            <a href="{{ route('admin.reviews.index', ['film_id' => $film->id]) }}" class="btn btn-default btn-sm" title="Отзывы">
+                                <i class="fas fa-comments"></i> {{ $film->reviews_count }}
+                            </a>
+                            <a href="{{ route('admin.ratings.index', ['film_id' => $film->id]) }}" class="btn btn-default btn-sm" title="Оценки">
+                                <i class="fas fa-star text-warning"></i> {{ $film->ratings_avg_ball ? number_format($film->ratings_avg_ball, 1) : '—' }}
+                            </a>
+                            <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-info btn-sm" title="Изменить">
+                                <i class="fas fa-pencil-alt"></i>
                             </a>
                             <form action="{{ route('admin.films.destroy', $film) }}" method="POST" class="d-inline"
                                   onsubmit="return confirm('Удалить фильм «{{ $film->name }}»?')">

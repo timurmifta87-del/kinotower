@@ -34,7 +34,7 @@
                     <p>Пользователи</p>
                 </div>
                 <div class="icon"><i class="fas fa-users"></i></div>
-                <a href="#" class="small-box-footer">Подробнее <i class="fas fa-arrow-circle-right"></i></a>
+                <a href="{{ route('admin.users.index') }}" class="small-box-footer">Подробнее <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
 
@@ -45,7 +45,7 @@
                     <p>Отзывы на модерации</p>
                 </div>
                 <div class="icon"><i class="fas fa-comments"></i></div>
-                <a href="#" class="small-box-footer">Подробнее <i class="fas fa-arrow-circle-right"></i></a>
+                <a href="{{ route('admin.reviews.index', ['status' => 'pending']) }}" class="small-box-footer">Подробнее <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
     </div>
