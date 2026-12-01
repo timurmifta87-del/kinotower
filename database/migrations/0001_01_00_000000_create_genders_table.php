@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Таблица genders создаётся раньше users, т.к. users.gender_id ссылается на неё.
+     */
+    public function up(): void
+    {
+        Schema::create('genders', function (Blueprint $table) {
+            $table->tinyInteger('id', true);   // tinyint, PK, auto_increment
+            $table->string('name', 10);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('genders');
+    }
+};
